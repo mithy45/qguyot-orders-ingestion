@@ -1,0 +1,10 @@
+name: pipeline
+
+# This repo's entire CI/CD. Being a *-ingestion repo, it inherits the ingestion pipeline
+# from the central repo: validate (via the dag-builders repo), test, and deploy to Composer.
+on: [push]
+
+jobs:
+  run:
+    uses: mithy45/qguyot-data-cicd/.github/workflows/ingestion.yml@main
+    secrets: inherit

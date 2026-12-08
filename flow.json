@@ -1,0 +1,23 @@
+{
+  "name": "orders_daily_ingest",
+  "timezone": "Europe/Paris",
+  "tags": ["sales", "critical"],
+  "input_assets": ["customers_daily_ingest"],
+  "resources": {
+    "pool": "heavy_pool",
+    "priority_weight": 20,
+    "weight_rule": "absolute",
+    "queue": "heavy",
+    "max_active_tasks": 4,
+    "max_active_runs": 1
+  },
+  "ingestion": {
+    "project": "data-platform-prod",
+    "source_bucket": "landing-zone",
+    "source_glob": "sales/orders/dt=*/*.jsonl",
+    "file_format": "NEWLINE_DELIMITED_JSON",
+    "raw_table": "sales_raw.orders",
+    "target_table": "sales.orders",
+    "enable_check": true
+  }
+}
