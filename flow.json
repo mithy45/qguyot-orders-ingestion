@@ -18,10 +18,19 @@
     "target": {
       "project": "data-platform-{{ env }}",
       "dataset": "sales",
-      "table": "orders"
+      "table": "orders_raw"
     },
-    "params": {
-      "raw": "data-platform-{{ env }}.sales.orders_raw"
+    "sql_params": {
+      "target": {
+        "project": "data-platform-{{ env }}",
+        "dataset": "sales",
+        "table": "orders"
+      },
+      "source": {
+        "project": "data-platform-{{ env }}",
+        "dataset": "sales",
+        "table": "orders_raw_*"
+      }
     },
     "enable_check": true
   }
