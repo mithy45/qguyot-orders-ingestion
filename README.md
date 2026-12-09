@@ -47,8 +47,12 @@ library's `DagConfig`.
 ## What the developer writes
 
 - **`flow.json`** — the contract above (DAG params + the `ingestion` block: `bucket`,
-  `glob`, `file_format`, and the structured target `project` / `dataset` / `table`).
-- **`transform.sql`** — the `INSERT INTO` the target reading the raw date-shards.
+  `glob`, `file_format`, the structured `target: { project, dataset, table }`, and a
+  free-form `params` dict — this flow names its own raw staging table in `params.raw`,
+  nothing is derived by the platform). flow.json is itself a Jinja template, so
+  `target.project` and `params.raw` both reference `{{ env }}` (always `"dev"` for now).
+- **`transform.sql`** — the `INSERT INTO` the target reading the raw date-shards
+  (`{{ params.raw }}_*`).
 - **`check.sql`** — the quality check (present because `enable_check` is set).
 
 ## CI/CD

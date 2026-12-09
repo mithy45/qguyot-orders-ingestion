@@ -15,9 +15,14 @@
     "bucket": "landing-zone",
     "glob": "sales/orders/dt=*/*.jsonl",
     "file_format": "NEWLINE_DELIMITED_JSON",
-    "project": "data-platform-prod",
-    "dataset": "sales",
-    "table": "orders",
+    "target": {
+      "project": "data-platform-{{ env }}",
+      "dataset": "sales",
+      "table": "orders"
+    },
+    "params": {
+      "raw": "data-platform-{{ env }}.sales.orders_raw"
+    },
     "enable_check": true
   }
 }
