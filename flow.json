@@ -12,12 +12,12 @@
     "max_active_runs": 1
   },
   "ingestion": {
-    "project": "data-platform-prod",
-    "source_bucket": "landing-zone",
-    "source_glob": "sales/orders/dt=*/*.jsonl",
+    "bucket": "landing-zone",
+    "glob": "sales/orders/dt=*/*.jsonl",
     "file_format": "NEWLINE_DELIMITED_JSON",
-    "raw_table": "sales_raw.orders",
-    "target_table": "sales.orders",
+    "project": "data-platform-prod",
+    "dataset": "sales",
+    "table": "orders",
     "enable_check": true
   }
 }

@@ -46,8 +46,8 @@ library's `DagConfig`.
 
 ## What the developer writes
 
-- **`flow.json`** — the contract above (DAG params + the `ingestion` block: `source_glob`,
-  `file_format`, `raw_table`, `target_table`).
+- **`flow.json`** — the contract above (DAG params + the `ingestion` block: `bucket`,
+  `glob`, `file_format`, and the structured target `project` / `dataset` / `table`).
 - **`transform.sql`** — the `INSERT INTO` the target reading the raw date-shards.
 - **`check.sql`** — the quality check (present because `enable_check` is set).
 
